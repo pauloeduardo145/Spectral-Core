@@ -6,6 +6,7 @@ func _ready():
 func _on_body_entered(body):
 	if body.name == "Player":
 		var pegou = InventarioManager.adicionar_item("Aspirador")
+		MissoesManager.registrar("pegar", "aspirador")
 		
 		
 		if pegou:
