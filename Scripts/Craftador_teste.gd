@@ -9,8 +9,8 @@ func _ready():
 
 func _on_Craftador_teste_body_entered(body:Node):
 	if body.name == "Player":
-		crafter.visible = true
+		body.permitir_interacao(crafter)   # só mostra o ícone; abre ao apertar a tecla
 
 func _on_Craftador_teste_body_exited(body:Node):
 	if body.name == "Player":
-		crafter.visible = false
+		body.remover_interacao(crafter)

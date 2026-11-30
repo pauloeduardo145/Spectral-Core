@@ -28,7 +28,8 @@ func _ready():
 
 
 # Chame abrir() em vez de mudar só o visible: ela atualiza os números na tela.
-func abrir():
+# (o parâmetro existe só porque o Player chama abrir(mensagem) em todas as interfaces)
+func abrir(_mensagem = ""):
 	visible = true
 	mensagem.text = ""
 	atualizar_detalhes()
