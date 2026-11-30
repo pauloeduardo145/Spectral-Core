@@ -1,9 +1,9 @@
 extends CanvasLayer
 
 onready var label = $Label
-onready var ligado = $Ligado/Label
 onready var Prancheta = $Prancheta
 onready var essencia_fantasma = $Essencia_Sprite/Essencia_qtd
+onready var label_energia = $Ligado/LabelEnergia
 
 onready var slots_ui = [
 	$Control/HBoxContainer/Slot0,
@@ -41,12 +41,23 @@ func _physics_process(_delta):
 	vida_script.limitar_vida()
 
 	essencia_fantasma.text = str(Global.essencia_fantasma)
+	atualizar_energia()
 
-	if EnergiaManeger.ligado == true:
-		ligado.text = str("ligado")
+func atualizar_energia():
+	EnergiaManeger.ligado = EnergiaManeger.energia_atual > EnergiaManeger.energia_min
+
+	if EnergiaManeger.energia_atual >= EnergiaManeger.energia_max:
+		EnergiaManeger.nivel = EnergiaManeger.Nivel.ALTO
+		label_energia.text = "Energia alta"
+	elif EnergiaManeger.energia_atual >= 5:
+		EnergiaManeger.nivel = EnergiaManeger.Nivel.MEDIO
+		label_energia.text = "Energia media"
+	elif EnergiaManeger.energia_atual > EnergiaManeger.energia_min:
+		EnergiaManeger.nivel = EnergiaManeger.Nivel.BAIXO
+		label_energia.text = "Energia baixa"
 	else:
-		ligado.text = str("desligado")
-
+		EnergiaManeger.nivel = EnergiaManeger.Nivel.BAIXO
+		label_energia.text = "Sem energia"
 
 func atualizar_texto():
 	var total = int(Global.tempo_total)

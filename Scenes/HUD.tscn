@@ -9,6 +9,7 @@
 [ext_resource path="res://Assets/Highlight.png" type="Texture" id=8]
 
 [node name="HUD" type="CanvasLayer"]
+pause_mode = 2
 script = ExtResource( 1 )
 
 [node name="vida" type="ColorRect" parent="."]
@@ -216,12 +217,11 @@ position = Vector2( 24, 42 )
 texture = ExtResource( 8 )
 
 [node name="F_numero" type="Label" parent="F_mortos"]
-margin_left = 13.0
+margin_left = 12.0
 margin_top = -8.0
-margin_right = 53.0
+margin_right = 52.0
 margin_bottom = 20.0
 rect_scale = Vector2( 0.679999, 0.56 )
-text = "1"
 align = 1
 valign = 1
 script = ExtResource( 3 )
@@ -233,10 +233,12 @@ margin_right = 117.0
 margin_bottom = 72.0
 text = "Estado energia: "
 
-[node name="Label" type="Label" parent="Ligado"]
-margin_left = 99.0
-margin_right = 139.0
-margin_bottom = 14.0
+[node name="LabelEnergia" type="Label" parent="Ligado"]
+margin_left = 98.0
+margin_top = -1.0
+margin_right = 138.0
+margin_bottom = 13.0
+rect_pivot_offset = Vector2( 405, 23 )
 
 [node name="Prancheta" parent="." instance=ExtResource( 5 )]
 visible = false
