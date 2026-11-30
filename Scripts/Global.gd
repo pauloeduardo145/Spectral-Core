@@ -13,8 +13,16 @@ var essencia_fantasma = 0
 
 var tem_prancheta := false
 
+var geradores = {}
+
 func _ready():
 	pass
+
+func gerador_consertado(id):
+	return geradores.get(id,false)
+
+func consertar_gerador(id):
+	geradores[id] = true
 
 func _get_player():
 	return get_tree().get_root().find_node("Player", true, false)
@@ -43,7 +51,8 @@ func salvar_jogo():
 			"energia_atual": EnergiaManeger.energia_atual,
 			"essencia_fantasma": essencia_fantasma,
 			"slots": InventarioManager.slots,
-			"missoes": MissoesManager.dados_para_salvar()}
+			"missoes": MissoesManager.dados_para_salvar(),
+			"geradores": geradores}
 		arquivo.store_var(dados)
 		arquivo.close()
 
@@ -94,6 +103,9 @@ func carregar_jogo() -> bool:
 	if typeof(dados) != TYPE_DICTIONARY:
 		return false
 
+	var g = dados.get("geradores", {})
+	geradores = g if typeof(g) == TYPE_DICTIONARY else {}
+
 	tempo_total = dados.get("tempo_total", 0.0)
 	jogador_id = dados.get("jogador_id", 0)
 	player_pos = dados.get("player_pos", Vector2.ZERO)
@@ -138,6 +150,7 @@ func novo_jogo():
 	tem_prancheta = false
 	essencia_fantasma = 0
 	MissoesManager.resetar()
+	geradores = {}
 
 	var dir = Directory.new()
 	if dir.file_exists(caminho_save):
