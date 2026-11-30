@@ -131,33 +131,35 @@ func salvar(fantasma):
 		arquivo.store_var(fantasma.get_save_data())
 		arquivo.close()
 		
+# ---------- PAINÉIS ----------
+# Entrar na área do painel NÃO abre a interface: o jogador só "se aproxima" e
+# aparece o ícone [R] na tela. A interface abre quando ele aperta a tecla
+# (veja permitir_interacao / interagir no Player.gd).
+func _perto_do_painel(body, indice, mensagem):
+	if body.name == "Player":
+		body.permitir_interacao(interfaces_instancias[indice], mensagem)
+
+func _longe_do_painel(body, indice):
+	if body.name == "Player":
+		body.remover_interacao(interfaces_instancias[indice])
+
 func _on_Painel1_body_entered(body):
-	if body.name == "Player":
-		interfaces_instancias[0].abrir("Sistema da sala1")
+	_perto_do_painel(body, 0, "Sistema da sala1")
 func _on_Painel1_body_exited(body):
-	if body.name == "Player":
-		interfaces_instancias[0].fechar()
+	_longe_do_painel(body, 0)
 func _on_Painel2_body_entered(body):
-	if body.name == "Player":
-		interfaces_instancias[1].abrir("Sistema da sala2")
+	_perto_do_painel(body, 1, "Sistema da sala2")
 func _on_Painel2_body_exited(body):
-	if body.name == "Player":
-		interfaces_instancias[1].fechar()
-func _on_Painel3_body_entered(_body):
-	if _body.name == "Player":
-		interfaces_instancias[2].abrir("Sistema da sala3")
-func _on_Painel3_body_exited(_body):
-	if _body.name == "Player":
-		interfaces_instancias[2].fechar()
-func _on_Painel4_body_entered(_body):
-	if _body.name == "Player":
-		interfaces_instancias[3].abrir("Sistema da sala4")
-func _on_Painel4_body_exited(_body):
-	if _body.name == "Player":
-		interfaces_instancias[3].fechar()
+	_longe_do_painel(body, 1)
+func _on_Painel3_body_entered(body):
+	_perto_do_painel(body, 2, "Sistema da sala3")
+func _on_Painel3_body_exited(body):
+	_longe_do_painel(body, 2)
+func _on_Painel4_body_entered(body):
+	_perto_do_painel(body, 3, "Sistema da sala4")
+func _on_Painel4_body_exited(body):
+	_longe_do_painel(body, 3)
 func _on_Painel_interface_oeste_body_entered(body):
-	if body.name == "Player":
-		interfaces_instancias[4].abrir("sistema de energia")
+	_perto_do_painel(body, 4, "sistema de energia")
 func _on_Painel_interface_oeste_body_exited(body):
-	if body.name == "Player":
-		interfaces_instancias[4].fechar()
+	_longe_do_painel(body, 4)
