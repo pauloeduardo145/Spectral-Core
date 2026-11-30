@@ -14,7 +14,7 @@
 [ext_resource path="res://Assets/Ferramentas/Chave de fenda.png" type="Texture" id=12]
 [ext_resource path="res://Assets/PranchetaSprite.png" type="Texture" id=13]
 [ext_resource path="res://Scripts/PranchetaSprite.gd" type="Script" id=14]
-[ext_resource path="res://Scenes/Gerador_teste.tscn" type="PackedScene" id=15]
+[ext_resource path="res://Scenes/gerador_1_salacentro.tscn" type="PackedScene" id=15]
 [ext_resource path="res://Scenes/Craftador_teste.tscn" type="PackedScene" id=16]
 
 [sub_resource type="RectangleShape2D" id=6]
@@ -204,7 +204,7 @@ margin_right = 52.0
 margin_bottom = 38.0
 
 [node name="Painel1" type="Area2D" parent="Salas/SalaCentro/centro_sala"]
-position = Vector2( 13, 13 )
+position = Vector2( 180, 11 )
 collision_layer = 4
 
 [node name="ColorRect" type="ColorRect" parent="Salas/SalaCentro/centro_sala/Painel1"]
@@ -223,7 +223,7 @@ position = Vector2( -41.5, -0.5 )
 shape = SubResource( 6 )
 
 [node name="Painel2" type="Area2D" parent="Salas/SalaCentro/centro_sala"]
-position = Vector2( 13, 13 )
+position = Vector2( 143, 180 )
 collision_layer = 4
 
 [node name="ColorRect2" type="ColorRect" parent="Salas/SalaCentro/centro_sala/Painel2"]
@@ -242,7 +242,7 @@ position = Vector2( 1, -41.9275 )
 shape = SubResource( 8 )
 
 [node name="Painel3" type="Area2D" parent="Salas/SalaCentro/centro_sala"]
-position = Vector2( 13, 13 )
+position = Vector2( -153, 12 )
 collision_layer = 4
 
 [node name="ColorRect3" type="ColorRect" parent="Salas/SalaCentro/centro_sala/Painel3"]
@@ -261,7 +261,7 @@ position = Vector2( 40.9791, 0 )
 shape = SubResource( 7 )
 
 [node name="Painel4" type="Area2D" parent="Salas/SalaCentro/centro_sala"]
-position = Vector2( 13, 13 )
+position = Vector2( 8, -154 )
 collision_layer = 4
 
 [node name="ColorRect4" type="ColorRect" parent="Salas/SalaCentro/centro_sala/Painel4"]
@@ -395,7 +395,7 @@ texture = ExtResource( 3 )
 shape = SubResource( 3 )
 
 [node name="Chave de fenda" type="Area2D" parent="Itens"]
-position = Vector2( 669, 464 )
+position = Vector2( 605, 475 )
 collision_layer = 4
 script = SubResource( 4 )
 
@@ -420,8 +420,8 @@ texture = ExtResource( 4 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Itens/Chave Universal"]
 shape = SubResource( 3 )
 
-[node name="Gerador_teste" parent="." instance=ExtResource( 15 )]
-position = Vector2( 459, 478 )
+[node name="gerador_1_salacentro" parent="." instance=ExtResource( 15 )]
+position = Vector2( 419, 507 )
 
 [node name="Craftador_teste" parent="." instance=ExtResource( 16 )]
 position = Vector2( 684, 236 )
